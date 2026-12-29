@@ -3,7 +3,7 @@ name: Cabinet - Dev
 on:
   push:
     branches:
-      - dev
+      - pilot/**
 
 permissions: {}
 
@@ -50,12 +50,11 @@ jobs:
           push: true
           provenance: mode=max
           sbom: true
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           build-args: |
-            BUILD_TAG=${{ steps.vars.outputs.version }}-dev
+            BUILD_TAG=${{ steps.vars.outputs.version }}-pilot
             BUILD_COMMIT=${{ steps.vars.outputs.short_sha }}
-            BUILD_BRANCH=dev
+            BUILD_BRANCH=pilot
             BUILD_TIME=${{ steps.vars.outputs.build_time }}
           tags: |
-            ghcr.io/remnashop/remnashop-cabinet:dev
-            ghcr.io/remnashop/remnashop-cabinet:dev-${{ steps.vars.outputs.short_sha }}
+            ghcr.io/${{ github.repository }}:pilot-${{ steps.vars.outputs.short_sha }}
