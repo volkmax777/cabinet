@@ -20,7 +20,9 @@ import {
   SubscriptionPage,
   UnsubscribePage,
 } from "@app/lazy-pages";
+import { serverPageLoader } from "@app/server-page";
 import { RouteErrorPage } from "@pages/route-error/RouteErrorPage";
+import { Spinner } from "@shared/ui/Spinner";
 import { AppShell } from "@widgets/app-shell/AppShell";
 
 export const router = createBrowserRouter([
@@ -81,7 +83,12 @@ export const router = createBrowserRouter([
           { path: "profile/payments", element: <PaymentsPage /> },
         ],
       },
-      { path: "*", element: <NotFoundPage /> },
+      {
+        path: "*",
+        element: <NotFoundPage />,
+        loader: serverPageLoader(() => router.state.navigation.location),
+        hydrateFallbackElement: <Spinner size="page" />,
+      },
     ],
   },
 ]);
